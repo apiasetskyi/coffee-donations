@@ -25,11 +25,6 @@ function validate(step: number, s: FormState): Record<string, string> {
   const e: Record<string, string> = {};
   if (step === 0 && !PRODUCTS.some(p => (s.quantities[p.id] ?? 0) > 0)) e.products = 'Оберіть хоча б один продукт.';
   if (step === 1) {
-    PRODUCTS.filter(p => p.beans && (s.quantities[p.id] ?? 0) > 0).forEach(p => {
-      const g = effectiveGrind(s, p.id);
-      if (!g) e[`grind-${p.id}`] = 'Оберіть варіант помелу.';
-      else if (g.option === 'Інший помел' && !g.other?.trim()) e[`grind-${p.id}`] = 'Опишіть бажаний помел.';
-    });
     if (!s.postcard) e.postcard = 'Оберіть варіант.';
     if (s.postcard === 'Так, з персональним підписом' && !s.postcardText.trim()) e.postcardText = 'Введіть текст для листівки.';
   }
@@ -63,7 +58,7 @@ function OrderForm() {
         data: {
           ...state,
           phone: normalizePhone(state.phone),
-          grinds: Object.fromEntries(beans.map(id => [id, effectiveGrind(state, id)!])),
+          grinds: Object.fromEntries(beans.map(id => [id, effectiveGrind(state, id)])),
           postcard: state.postcard as 'Ні',
           deliveryMethod: state.deliveryMethod as 'Відділення Нової Пошти',
           postcardText: state.postcard === 'Так, з персональним підписом' ? state.postcardText : '',

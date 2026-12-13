@@ -14,7 +14,7 @@ export const PRODUCTS = [
 export type ProductId = (typeof PRODUCTS)[number]['id'];
 export const productLabel = (p: (typeof PRODUCTS)[number]) => `${p.name}, ${p.pack}`;
 
-export const GRIND_OPTIONS = ['Ні, залишити в зернах', 'Так, для еспресо', 'Так, для фільтра', 'Так, для френч-преса', 'Інший помел'] as const;
+export const GRIND_OPTIONS = ['Ні, залишити в зернах', 'Так, змолоти'] as const;
 export const POSTCARD_OPTIONS = ['Ні', 'Так, універсальну', 'Так, з персональним підписом'] as const;
 export const DELIVERY_OPTIONS = ['Відділення Нової Пошти', 'Поштомат Нової Пошти'] as const;
 export const DONATION_URL = 'https://send.monobank.ua/jar/9ECWbymu3B';

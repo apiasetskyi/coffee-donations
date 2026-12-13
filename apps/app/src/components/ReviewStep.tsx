@@ -33,7 +33,7 @@ export function ReviewStep({ state, total, goTo }: Props) {
       <Section title="Налаштування" step={1} goTo={goTo}>
         {beans.map(p => {
           const g = effectiveGrind(state, p.id);
-          return <Row key={p.id} k={`Помел: ${productLabel(p)}`} v={g ? `${g.option}${g.option === 'Інший помел' && g.other ? ` (${g.other})` : ''}` : '—'} />;
+          return <Row key={p.id} k={`Помел: ${productLabel(p)}`} v={g.option} />;
         })}
         <Row k="Листівка" v={state.postcard} />
         {state.postcard === 'Так, з персональним підписом' && <Row k="Текст" v={state.postcardText} />}

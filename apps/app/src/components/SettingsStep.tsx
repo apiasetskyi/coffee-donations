@@ -12,32 +12,7 @@ export function SettingsStep({ state, update, errors }: Props) {
   const setGrind = (id: string, g: FormState['grinds'][string]) => update({ grinds: { ...state.grinds, [id]: g } });
   return (
     <div className="space-y-8">
-      <StepHeading title="Налаштування замовлення">Вкажіть побажання щодо помелу та листівки.</StepHeading>
-      {beans.length > 0 && (
-        <section className="space-y-4">
-          <h3 className="text-sm font-semibold">Який помел потрібен? <span className="text-accent">*</span></h3>
-          {beans.map(p => {
-            const g = state.grinds[p.id];
-            return (
-              <div key={p.id} className="space-y-3 rounded-2xl border border-border bg-card p-4">
-                <p className="text-sm font-semibold">{productLabel(p)}</p>
-                <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={`Помел: ${productLabel(p)}`}>
-                  {GRIND_OPTIONS.filter(o => o !== 'Ні, залишити в зернах').map(o => (
-                    <button key={o} type="button" role="radio" aria-checked={g?.option === o} onClick={() => setGrind(p.id, { option: o, other: g?.other })}
-                      className={cn('rounded-full border px-3 py-1.5 text-sm transition-colors', g?.option === o ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary/40')}>
-                      {o}
-                    </button>
-                  ))}
-                </div>
-                {g?.option === 'Інший помел' && (
-                  <Input aria-label="Опишіть помел" placeholder="Наприклад: для гейзерної кавоварки" value={g.other ?? ''} onChange={e => setGrind(p.id, { ...g, other: e.target.value })} />
-                )}
-                {errors[`grind-${p.id}`] && <p role="alert" className="text-sm text-destructive">{errors[`grind-${p.id}`]}</p>}
-              </div>
-            );
-          })}
-        </section>
-      )}
+      <StepHeading title="Налаштування замовлення">Вкажіть побажання щодо листівки.</StepHeading>
       <ChoiceGroup name="postcard" legend="Бажаєте додати листівку?" options={POSTCARD_OPTIONS} value={state.postcard} onChange={v => update({ postcard: v })} error={errors.postcard} />
       {state.postcard === 'Так, з персональним підписом' && (
         <Field id="postcardText" label="Текст для листівки" error={errors.postcardText}>

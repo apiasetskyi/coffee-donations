@@ -19,7 +19,7 @@ export const submitOrder = publicFn({
       .filter(p => p.beans)
       .map(p => {
         const g = data.grinds[p.id] ?? { option: GRIND_OPTIONS[0] };
-        const extra = g.option === 'Інший помел' && g.other ? `: ${g.other}` : '';
+        const extra = '';
         return `${productLabel(p)} — ${g.option}${extra}`;
       })
       .join('\n');

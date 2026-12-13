@@ -74,5 +74,5 @@ export function useDraft() {
   return { state, setState, step, setStep, restored, setRestored, reset };
 }
 
-export const effectiveGrind = (s: FormState, id: string): FormState['grinds'][string] | undefined =>
-  s.grindWanted[id] ? s.grinds[id] : { option: 'Ні, залишити в зернах' };
+export const effectiveGrind = (s: FormState, id: string): FormState['grinds'][string] =>
+  ({ option: s.grindWanted[id] ? 'Так, змолоти' : 'Ні, залишити в зернах' });
