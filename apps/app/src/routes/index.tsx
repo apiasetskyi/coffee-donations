@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, Coffee, HeartHandshake, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, HeartHandshake, Loader2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Progress } from '@project/components/ui/progress';
 import { effectiveGrind, useDraft, type FormState } from '../lib/draft';
@@ -102,7 +102,7 @@ function OrderForm() {
           </div>
           <Progress value={((step + 1) / STEPS.length) * 100} className="h-1.5" />
         </div>
-        <div className="rounded-3xl border border-border bg-card/60 p-5 shadow-sm sm:p-8">
+        <div className="rounded-2xl border border-border bg-card/80 p-5 backdrop-blur sm:p-8">
           {step === 0 && <ProductsStep state={state} update={update} error={errors.products} />}
           {step === 1 && <SettingsStep state={state} update={update} errors={errors} />}
           {step === 2 && <DonationStep state={state} update={update} total={total} error={errors.proof} />}
@@ -132,11 +132,14 @@ function OrderForm() {
 
 function Header() {
   return (
-    <header className="mx-auto max-w-xl px-4 pb-6 pt-10 text-center">
-      <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl bg-primary text-primary-foreground"><Coffee className="h-6 w-6" /></div>
-      <p className="text-xs font-bold tracking-[0.3em] text-accent">「 ПРАКТИКА 」</p>
-      <h1 className="font-display mt-1 text-3xl font-bold tracking-tight sm:text-4xl">Кава за донат</h1>
-      <p className="mt-2 text-sm text-muted-foreground">Спешелті кава в обмін на підтримку підрозділу · ~3 хв</p>
+    <header className="relative mb-6 overflow-hidden">
+      <img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/tWrTuXvPJUFAZTGgbqrYy7/pasted-image-1797174918887-pyjdoyig.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_65%] opacity-60" />
+      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background" />
+      <div className="relative mx-auto max-w-xl px-4 pb-10 pt-8">
+        <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em]"><span className="font-display text-lg">|||</span> ПРАКТИКА</p>
+        <h1 className="font-display mt-16 text-center text-3xl font-medium uppercase tracking-[0.25em] sm:text-4xl">Донат = Кава</h1>
+        <p className="mt-3 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">Спешелті кава за підтримку підрозділу</p>
+      </div>
     </header>
   );
 }

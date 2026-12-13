@@ -15,7 +15,7 @@ export const Route = createRootRouteWithContext<ZiteRouterContext>()({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <html lang="uk">
+    <html lang="uk" className="dark">
       <head>
         <HeadContent />
       </head>

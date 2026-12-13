@@ -60,35 +60,24 @@
   }
 
   .dark {
-    --background: 224 71% 4%;
-    --foreground: 213 31% 91%;
-    --muted: 223 47% 11%;
-    --muted-foreground: 215.4 16.3% 60%;
-    --accent: 216 34% 17%;
-    --accent-foreground: 210 40% 98%;
-    --popover: 224 71% 4%;
-    --popover-foreground: 215 20.2% 65.1%;
-    --border: 216 34% 17%;
-    --input: 216 34% 17%;
-    --card: 224 71% 4%;
-    --card-foreground: 213 31% 91%;
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 1.2%;
-    --secondary: 222.2 47.4% 11.2%;
-    --secondary-foreground: 210 40% 98%;
-    /* Light red with dark text: this token is also used as text on the dark
-       background, and no colour reaches 4.5:1 both there and under near-white. */
+    --background: 30 6% 6%;
+    --foreground: 36 20% 92%;
+    --muted: 30 5% 13%;
+    --muted-foreground: 32 10% 62%;
+    --popover: 30 6% 9%;
+    --popover-foreground: 36 20% 92%;
+    --border: 30 6% 20%;
+    --input: 30 6% 24%;
+    --card: 30 6% 9%;
+    --card-foreground: 36 20% 92%;
+    --primary: 36 22% 92%;
+    --primary-foreground: 30 6% 7%;
+    --secondary: 30 6% 15%;
+    --secondary-foreground: 36 20% 92%;
+    --accent: 30 38% 52%;
+    --accent-foreground: 30 6% 6%;
     --destructive: 0 84% 67%;
-    --destructive-foreground: 0 63% 10%;
-    --ring: 215.4 16.3% 60%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --ring: 30 38% 52%;
   }
 }
 
@@ -104,3 +93,5 @@
 @layer utilities {
   .font-display { font-family: var(--font-display); }
 }
+
+body { background: radial-gradient(ellipse at top, hsl(30 10% 12%), hsl(var(--background)) 60%) fixed; }
