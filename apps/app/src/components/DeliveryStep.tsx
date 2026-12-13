@@ -22,7 +22,7 @@ export function DeliveryStep({ state, update, errors }: Props) {
       </Field>
       <ChoiceGroup name="deliveryMethod" legend="Спосіб доставки" options={DELIVERY_OPTIONS} value={state.deliveryMethod} onChange={v => update({ deliveryMethod: v })} error={errors.deliveryMethod} />
       <Field id="branchNumber" label={state.deliveryMethod === 'Поштомат Нової Пошти' ? 'Номер поштомата' : 'Номер відділення або поштомата'} error={errors.branchNumber}>
-        <Input id="branchNumber" inputMode="numeric" placeholder="Наприклад: 12" value={state.branchNumber} onChange={e => update({ branchNumber: e.target.value })} {...err('branchNumber')} />
+        <Input id="branchNumber" placeholder='наприклад: "відділення 450" або "поштомат 1488"' value={state.branchNumber} onChange={e => update({ branchNumber: e.target.value })} {...err('branchNumber')} />
       </Field>
       <Field id="deliveryComment" label="Додатковий коментар" optional>
         <Textarea id="deliveryComment" rows={3} value={state.deliveryComment} onChange={e => update({ deliveryComment: e.target.value })} />
