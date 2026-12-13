@@ -2,6 +2,14 @@
   "id": "9pmqghzjjt",
   "accessMode": "external",
   "integrationSettings": {
-    "googlesheets": { "spreadsheet": "1QIaFUbPcPyO5G3zPSRRw62eeLtmHBRh2I9e9R3PmnW4" }
+    "googlesheets": {
+      "spreadsheet": "1QIaFUbPcPyO5G3zPSRRw62eeLtmHBRh2I9e9R3PmnW4"
+    }
+  },
+  "seoSettings": {
+    "title": "",
+    "description": "Підтримуй роту ударних дронів \"Практика\" та отримуй каву",
+    "thumbnailUrl": "https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/17nfuC8mRgj8SVYDihq7PV/WhatsApp-Image-2026-12-12-at-15.47.21.jpeg",
+    "faviconUrl": ""
   }
 }
