@@ -8,21 +8,21 @@ import { ChoiceGroup, Field, StepHeading } from './ui-bits';
 type Props = { state: FormState; update: (p: Partial<FormState>) => void; errors: Record<string, string> };
 
 export function SettingsStep({ state, update, errors }: Props) {
-  const beans = PRODUCTS.filter(p => p.beans && (state.quantities[p.id] ?? 0) > 0);
+  const beans = PRODUCTS.filter(p => p.beans && (state.quantities[p.id] ?? 0) > 0 && state.grindWanted[p.id]);
   const setGrind = (id: string, g: FormState['grinds'][string]) => update({ grinds: { ...state.grinds, [id]: g } });
   return (
     <div className="space-y-8">
       <StepHeading title="Налаштування замовлення">Вкажіть побажання щодо помелу та листівки.</StepHeading>
       {beans.length > 0 && (
         <section className="space-y-4">
-          <h3 className="text-sm font-semibold">Чи потрібно змолоти каву? <span className="text-accent">*</span></h3>
+          <h3 className="text-sm font-semibold">Який помел потрібен? <span className="text-accent">*</span></h3>
           {beans.map(p => {
             const g = state.grinds[p.id];
             return (
               <div key={p.id} className="space-y-3 rounded-2xl border border-border bg-card p-4">
                 <p className="text-sm font-semibold">{productLabel(p)}</p>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label={`Помел: ${productLabel(p)}`}>
-                  {GRIND_OPTIONS.map(o => (
+                  {GRIND_OPTIONS.filter(o => o !== 'Ні, залишити в зернах').map(o => (
                     <button key={o} type="button" role="radio" aria-checked={g?.option === o} onClick={() => setGrind(p.id, { option: o, other: g?.other })}
                       className={cn('rounded-full border px-3 py-1.5 text-sm transition-colors', g?.option === o ? 'border-primary bg-primary text-primary-foreground' : 'border-border hover:border-primary/40')}>
                       {o}

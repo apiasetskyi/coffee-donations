@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { PRODUCTS, formatUAH, productLabel } from '../lib/products';
-import type { FormState } from '../lib/draft';
+import { effectiveGrind, type FormState } from '../lib/draft';
 import { StepHeading } from './ui-bits';
 
 type Props = { state: FormState; total: number; goTo: (step: number) => void };
@@ -32,7 +32,7 @@ export function ReviewStep({ state, total, goTo }: Props) {
       </Section>
       <Section title="Налаштування" step={1} goTo={goTo}>
         {beans.map(p => {
-          const g = state.grinds[p.id];
+          const g = effectiveGrind(state, p.id);
           return <Row key={p.id} k={`Помел: ${productLabel(p)}`} v={g ? `${g.option}${g.option === 'Інший помел' && g.other ? ` (${g.other})` : ''}` : '—'} />;
         })}
         <Row k="Листівка" v={state.postcard} />

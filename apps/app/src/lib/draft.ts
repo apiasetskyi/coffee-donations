@@ -5,6 +5,7 @@ export type FormState = {
   submissionId: string;
   quantities: Record<string, number>;
   grinds: Record<string, { option: (typeof GRIND_OPTIONS)[number]; other?: string }>;
+  grindWanted: Record<string, boolean>;
   postcard: (typeof POSTCARD_OPTIONS)[number] | '';
   postcardText: string;
   orderComment: string;
@@ -25,6 +26,7 @@ export const emptyState = (): FormState => ({
   submissionId: crypto.randomUUID(),
   quantities: {},
   grinds: {},
+  grindWanted: {},
   postcard: '',
   postcardText: '',
   orderComment: '',
@@ -71,3 +73,6 @@ export function useDraft() {
 
   return { state, setState, step, setStep, restored, setRestored, reset };
 }
+
+export const effectiveGrind = (s: FormState, id: string): FormState['grinds'][string] | undefined =>
+  s.grindWanted[id] ? s.grinds[id] : { option: 'Ні, залишити в зернах' };

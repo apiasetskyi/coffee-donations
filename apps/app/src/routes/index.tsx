@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query';
 import { ArrowLeft, ArrowRight, Coffee, HeartHandshake, Loader2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Progress } from '@project/components/ui/progress';
-import { useDraft, type FormState } from '../lib/draft';
+import { effectiveGrind, useDraft, type FormState } from '../lib/draft';
 import { PHONE_RE, PRODUCTS, formatUAH, minDonation, normalizePhone } from '../lib/products';
 import { submitOrder } from '../lib/orders.functions';
 import { ProductsStep } from '../components/ProductsStep';
@@ -26,7 +26,7 @@ function validate(step: number, s: FormState): Record<string, string> {
   if (step === 0 && !PRODUCTS.some(p => (s.quantities[p.id] ?? 0) > 0)) e.products = 'Оберіть хоча б один продукт.';
   if (step === 1) {
     PRODUCTS.filter(p => p.beans && (s.quantities[p.id] ?? 0) > 0).forEach(p => {
-      const g = s.grinds[p.id];
+      const g = effectiveGrind(s, p.id);
       if (!g) e[`grind-${p.id}`] = 'Оберіть варіант помелу.';
       else if (g.option === 'Інший помел' && !g.other?.trim()) e[`grind-${p.id}`] = 'Опишіть бажаний помел.';
     });
@@ -63,7 +63,7 @@ function OrderForm() {
         data: {
           ...state,
           phone: normalizePhone(state.phone),
-          grinds: Object.fromEntries(beans.map(id => [id, state.grinds[id]])),
+          grinds: Object.fromEntries(beans.map(id => [id, effectiveGrind(state, id)!])),
           postcard: state.postcard as 'Ні',
           deliveryMethod: state.deliveryMethod as 'Відділення Нової Пошти',
           postcardText: state.postcard === 'Так, з персональним підписом' ? state.postcardText : '',

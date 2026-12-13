@@ -1,4 +1,5 @@
 import { Minus, Plus } from 'lucide-react';
+import { Checkbox } from '@project/components/ui/checkbox';
 import { PRODUCTS, formatUAH } from '../lib/products';
 import type { FormState } from '../lib/draft';
 import { StepHeading } from './ui-bits';
@@ -24,6 +25,12 @@ export function ProductsStep({ state, update, error }: Props) {
                 <p className="text-sm text-muted-foreground">{p.pack}</p>
                 {'flavor' in p && <p className="mt-1 text-xs italic text-muted-foreground">Смак: {p.flavor}</p>}
                 <p className="mt-1 text-sm font-semibold text-accent">від {formatUAH(p.price)}</p>
+                {p.beans && q > 0 && (
+                  <label className="mt-2 inline-flex cursor-pointer items-center gap-2 text-sm font-medium">
+                    <Checkbox checked={!!state.grindWanted[p.id]} onCheckedChange={v => update({ grindWanted: { ...state.grindWanted, [p.id]: v === true } })} />
+                    Змолоти
+                  </label>
+                )}
               </div>
               <div className="flex shrink-0 items-center gap-1 rounded-full border border-border bg-background p-1">
                 <button type="button" aria-label={`Зменшити: ${p.name} ${p.pack}`} disabled={q === 0} onClick={() => setQty(p.id, q - 1)} className="grid h-8 w-8 place-items-center rounded-full hover:bg-muted disabled:opacity-30">
