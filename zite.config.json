@@ -3,5 +3,11 @@
   "project": {
     "name": "Coffee Donations",
     "basePublicIdentifier": "60d16b2649f59c63"
+  },
+  "integrations": {
+    "googlesheets": {
+      "type": "googlesheets",
+      "connectionId": "svc_600116"
+    }
   }
 }
