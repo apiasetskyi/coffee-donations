@@ -1,6 +1,6 @@
 import { publicFn, ZiteError } from 'zitejs/start';
 import { integrations } from 'zitejs/integrations';
-import { GRIND_OPTIONS, PRODUCTS, minDonation, orderSchema, productLabel } from './products';
+import { GRIND_OPTIONS, PRODUCTS, orderTotal, orderSchema, productLabel } from './products';
 
 const SPREADSHEET_ID = '1QIaFUbPcPyO5G3zPSRRw62eeLtmHBRh2I9e9R3PmnW4';
 const RANGE = "'Замовлення через форму'!A:T";
@@ -29,7 +29,7 @@ export const submitOrder = publicFn({
       date,
       ...PRODUCTS.map(p => data.quantities[p.id] ?? 0),
       selected.map(p => `${productLabel(p)} × ${data.quantities[p.id]}`).join('\n'),
-      minDonation(data.quantities),
+      orderTotal(data.quantities, data.postcard),
       grinding,
       data.postcard,
       data.postcard === 'Так, з персональним підписом' ? data.postcardText ?? '' : '',

@@ -35,7 +35,7 @@ export function ReviewStep({ state, total, goTo }: Props) {
           const g = effectiveGrind(state, p.id);
           return <Row key={p.id} k={`Помел: ${productLabel(p)}`} v={g.option} />;
         })}
-        <Row k="Листівка" v={state.postcard} />
+        <Row k="Листівка" v={state.postcard !== 'Ні' ? `${state.postcard} (+50 грн)` : state.postcard} />
         {state.postcard === 'Так, з персональним підписом' && <Row k="Текст" v={state.postcardText} />}
         {state.orderComment && <Row k="Коментар" v={state.orderComment} />}
       </Section>

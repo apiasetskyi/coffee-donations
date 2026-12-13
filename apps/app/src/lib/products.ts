@@ -51,4 +51,8 @@ export const orderSchema = z.object({
 });
 export type OrderInput = z.infer<typeof orderSchema>;
 
+export const POSTCARD_PRICE = 50;
+export const orderTotal = (q: Record<string, number>, postcard: string) =>
+  minDonation(q) + (postcard && postcard !== 'Ні' ? POSTCARD_PRICE : 0);
+
 export const formatUAH = (n: number) => `${n.toLocaleString('uk-UA')} грн`;

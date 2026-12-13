@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Coffee, HeartHandshake, Loader2 } from 'lucide-r
 import { Button } from '@project/components/ui/button';
 import { Progress } from '@project/components/ui/progress';
 import { effectiveGrind, useDraft, type FormState } from '../lib/draft';
-import { PHONE_RE, PRODUCTS, formatUAH, minDonation, normalizePhone } from '../lib/products';
+import { PHONE_RE, PRODUCTS, formatUAH, normalizePhone, orderTotal } from '../lib/products';
 import { submitOrder } from '../lib/orders.functions';
 import { ProductsStep } from '../components/ProductsStep';
 import { SettingsStep } from '../components/SettingsStep';
@@ -43,7 +43,7 @@ function OrderForm() {
   const { state, setState, step, setStep, restored, setRestored, reset } = useDraft();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [done, setDone] = useState(false);
-  const total = minDonation(state.quantities);
+  const total = orderTotal(state.quantities, state.postcard);
   const update = (p: Partial<FormState>) => setState(s => ({ ...s, ...p }));
 
   useEffect(() => {
