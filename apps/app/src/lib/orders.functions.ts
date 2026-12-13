@@ -1,17 +1,19 @@
 import { publicFn, ZiteError } from 'zitejs/start';
-import { zite } from 'zitejs/db';
+import { integrations } from 'zitejs/integrations';
 import { GRIND_OPTIONS, PRODUCTS, minDonation, orderSchema, productLabel } from './products';
+
+const SPREADSHEET_ID = '1QIaFUbPcPyO5G3zPSRRw62eeLtmHBRh2I9e9R3PmnW4';
+const RANGE = "'Замовлення через форму'!A:T";
 
 export const submitOrder = publicFn({
   method: 'POST',
-  description: 'Зберігає замовлення кави за донат',
+  description: 'Додає замовлення кави за донат у Google-таблицю «Практика покупці»',
 })
   .validator(orderSchema)
   .handler(async ({ data }) => {
     if (data.website) return { ok: true };
     const selected = PRODUCTS.filter(p => (data.quantities[p.id] ?? 0) > 0);
     if (selected.length === 0) throw new ZiteError('BAD_REQUEST', 'Оберіть хоча б один продукт');
-    const total = minDonation(data.quantities);
 
     const grinding = selected
       .filter(p => p.beans)
@@ -22,29 +24,35 @@ export const submitOrder = publicFn({
       })
       .join('\n');
 
-    const qty = Object.fromEntries(PRODUCTS.map(p => [p.id, data.quantities[p.id] ?? 0]));
-    await zite.coffeeOrders.bulkCreate({
-      matchOn: ['submissionId'],
-      records: [
-        {
-          submissionId: data.submissionId,
-          status: 'Нове',
-          fullName: data.fullName,
-          ...qty,
-          orderSummary: selected.map(p => `${productLabel(p)} × ${data.quantities[p.id]}`).join('\n'),
-          minimumDonation: total,
-          grindingPreferences: grinding,
-          postcard: data.postcard,
-          postcardText: data.postcard === 'Так, з персональним підписом' ? data.postcardText ?? '' : '',
-          orderComment: data.orderComment ?? '',
-          donationProof: [{ url: data.proofUrl, filename: data.proofName }],
-          phone: data.phone,
-          city: data.city,
-          deliveryMethod: data.deliveryMethod,
-          branchNumber: data.branchNumber,
-          deliveryComment: data.deliveryComment ?? '',
-        },
-      ],
-    });
+    const date = new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', dateStyle: 'short', timeStyle: 'short' }).format(new Date());
+    const row = [
+      date,
+      ...PRODUCTS.map(p => data.quantities[p.id] ?? 0),
+      selected.map(p => `${productLabel(p)} × ${data.quantities[p.id]}`).join('\n'),
+      minDonation(data.quantities),
+      grinding,
+      data.postcard,
+      data.postcard === 'Так, з персональним підписом' ? data.postcardText ?? '' : '',
+      data.fullName,
+      data.phone,
+      data.city,
+      data.deliveryMethod,
+      data.branchNumber,
+      data.proofUrl,
+    ];
+
+    const { accessToken } = await integrations.get('googlesheets');
+    const res = await fetch(
+      `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${encodeURIComponent(RANGE)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`,
+      {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${accessToken}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ values: [row] }),
+      },
+    );
+    if (!res.ok) {
+      console.error('Sheets append failed', res.status, await res.text());
+      throw new Error('Не вдалося зберегти замовлення. Спробуйте ще раз.');
+    }
     return { ok: true };
   });
