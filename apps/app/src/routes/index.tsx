@@ -19,7 +19,7 @@ export const Route = createFileRoute('/')({
   component: OrderForm,
 });
 
-const STEPS = ['Кава', 'Налаштування', 'Донат', 'Доставка', 'Перевірка'];
+const STEPS = ['Кава', 'Листівка', 'Донат', 'Доставка', 'Перевірка'];
 
 function validate(step: number, s: FormState): Record<string, string> {
   const e: Record<string, string> = {};

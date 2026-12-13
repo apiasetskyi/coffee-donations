@@ -12,8 +12,8 @@ export function SettingsStep({ state, update, errors }: Props) {
   const setGrind = (id: string, g: FormState['grinds'][string]) => update({ grinds: { ...state.grinds, [id]: g } });
   return (
     <div className="space-y-8">
-      <StepHeading title="Налаштування замовлення">Вкажіть побажання щодо листівки.</StepHeading>
-      <ChoiceGroup name="postcard" legend="Бажаєте додати листівку?" options={POSTCARD_OPTIONS} value={state.postcard} onChange={v => update({ postcard: v })} error={errors.postcard} />
+      <StepHeading title="Додати листівку?" />
+      <ChoiceGroup name="postcard" legend="" options={POSTCARD_OPTIONS} value={state.postcard} onChange={v => update({ postcard: v })} error={errors.postcard} />
       {state.postcard === 'Так, з персональним підписом' && (
         <Field id="postcardText" label="Текст для листівки" error={errors.postcardText}>
           <Textarea id="postcardText" rows={3} value={state.postcardText} onChange={e => update({ postcardText: e.target.value })} placeholder="Наприклад: Дякуємо за вашу службу!" />

@@ -21,9 +21,13 @@ export function Field({ label, error, hint, children, id, optional }: { label: s
 export function ChoiceGroup<T extends string>({ legend, options, value, onChange, error, name }: { legend: string; options: readonly T[]; value: T | ''; onChange: (v: T) => void; error?: string; name: string }) {
   return (
     <fieldset className="space-y-2" aria-describedby={error ? `${name}-error` : undefined}>
-      <legend className="mb-2 text-sm font-semibold">
-        {legend} <span className="text-accent">*</span>
-      </legend>
+      {legend ? (
+        <legend className="mb-2 text-sm font-semibold">
+          {legend} <span className="text-accent">*</span>
+        </legend>
+      ) : (
+        <legend className="sr-only">Додати листівку?</legend>
+      )}
       <div className="grid gap-2">
         {options.map(o => (
           <button
