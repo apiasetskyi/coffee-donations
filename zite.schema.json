@@ -1,3 +1,318 @@
 {
-  "tables": []
+  "tables": [
+    {
+      "id": "tv6AcYPoK66",
+      "sdkName": "coffeeOrders",
+      "name": "Coffee Orders",
+      "primaryFieldId": "f3xV5ZYGcQK",
+      "fields": [
+        {
+          "id": "f3xV5ZYGcQK",
+          "sdkName": "fullName",
+          "definition": {
+            "name": "Full Name",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fkbT619qWQZ",
+          "sdkName": "submittedAt",
+          "definition": {
+            "name": "Submitted At",
+            "type": "created_at",
+            "template": {
+              "timezone": "",
+              "dateFormat": "local",
+              "timeFormat": "12h",
+              "displayTimeZone": false
+            }
+          }
+        },
+        {
+          "id": "f4jjah1TEeX",
+          "sdkName": "status",
+          "definition": {
+            "name": "Status",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "aLr3",
+                  "label": "Нове",
+                  "color": "purple"
+                },
+                {
+                  "value": "aWDH",
+                  "label": "Донат перевірено",
+                  "color": "orange"
+                },
+                {
+                  "value": "5m9q",
+                  "label": "Відправлено",
+                  "color": "blue"
+                },
+                {
+                  "value": "3HuS",
+                  "label": "Скасовано",
+                  "color": "gray"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f7HJF3oAwPy",
+          "sdkName": "submissionId",
+          "definition": {
+            "name": "Submission ID",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffP2WL2QF9s",
+          "sdkName": "ethiopiaDripsQty",
+          "definition": {
+            "name": "Ethiopia Drips Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f93YAZ1RXSq",
+          "sdkName": "colombiaDecafDripsQty",
+          "definition": {
+            "name": "Colombia Decaf Drips Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "frRC6ZjLX5c",
+          "sdkName": "ethiopiaFilter250gQty",
+          "definition": {
+            "name": "Ethiopia Filter 250g Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fvCJLDwa8oz",
+          "sdkName": "ethiopiaFilter1000gQty",
+          "definition": {
+            "name": "Ethiopia Filter 1000g Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fbFUGvGriND",
+          "sdkName": "colombiaFilter250gQty",
+          "definition": {
+            "name": "Colombia Filter 250g Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fx4J6vZDFnY",
+          "sdkName": "colombiaFilter1000gQty",
+          "definition": {
+            "name": "Colombia Filter 1000g Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "f94t81mbAea",
+          "sdkName": "burundiEspresso250gQty",
+          "definition": {
+            "name": "Burundi Espresso 250g Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fnCuwV9skgr",
+          "sdkName": "burundiEspresso1000gQty",
+          "definition": {
+            "name": "Burundi Espresso 1000g Qty",
+            "type": "number",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 1
+            }
+          }
+        },
+        {
+          "id": "fwEEnrmg3YX",
+          "sdkName": "orderSummary",
+          "definition": {
+            "name": "Order Summary",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f51beSfriAN",
+          "sdkName": "minimumDonation",
+          "definition": {
+            "name": "Minimum Donation",
+            "type": "currency",
+            "template": {
+              "numberFormat": "local",
+              "decimalPlaces": 0,
+              "currencySymbol": "₴"
+            }
+          }
+        },
+        {
+          "id": "fcXNCPhwVt7",
+          "sdkName": "grindingPreferences",
+          "definition": {
+            "name": "Grinding Preferences",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fpnV487z498",
+          "sdkName": "postcard",
+          "definition": {
+            "name": "Postcard",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "uDfL",
+                  "label": "Ні",
+                  "color": "purple"
+                },
+                {
+                  "value": "vpXW",
+                  "label": "Так, універсальну",
+                  "color": "orange"
+                },
+                {
+                  "value": "9AuB",
+                  "label": "Так, з персональним підписом",
+                  "color": "blue"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "fcr9QPCe9Jv",
+          "sdkName": "postcardText",
+          "definition": {
+            "name": "Postcard Text",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnAJcVbGnoF",
+          "sdkName": "orderComment",
+          "definition": {
+            "name": "Order Comment",
+            "type": "long_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "ffHNybxUrHq",
+          "sdkName": "donationProof",
+          "definition": {
+            "name": "Donation Proof",
+            "type": "attachments",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1dY1riqzNb",
+          "sdkName": "phone",
+          "definition": {
+            "name": "Phone",
+            "type": "phone_number",
+            "template": {}
+          }
+        },
+        {
+          "id": "fnq8HLsZj4c",
+          "sdkName": "city",
+          "definition": {
+            "name": "City",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "faPo5mF85YD",
+          "sdkName": "deliveryMethod",
+          "definition": {
+            "name": "Delivery Method",
+            "type": "single_select",
+            "template": {
+              "options": [
+                {
+                  "value": "jrwq",
+                  "label": "Відділення Нової Пошти",
+                  "color": "purple"
+                },
+                {
+                  "value": "q9Lf",
+                  "label": "Поштомат Нової Пошти",
+                  "color": "orange"
+                }
+              ],
+              "disableColors": false
+            }
+          }
+        },
+        {
+          "id": "f1ZcHswPzY2",
+          "sdkName": "branchNumber",
+          "definition": {
+            "name": "Branch Number",
+            "type": "single_line_text",
+            "template": {}
+          }
+        },
+        {
+          "id": "f1WnGF3Afrb",
+          "sdkName": "deliveryComment",
+          "definition": {
+            "name": "Delivery Comment",
+            "type": "long_text",
+            "template": {}
+          }
+        }
+      ]
+    }
+  ]
 }
