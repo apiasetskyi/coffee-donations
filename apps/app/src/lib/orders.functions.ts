@@ -28,7 +28,13 @@ export const submitOrder = publicFn({
     const row = [
       date,
       ...PRODUCTS.map(p => data.quantities[p.id] ?? 0),
-      selected.map(p => `${productLabel(p)} × ${data.quantities[p.id]}`).join('\n'),
+      selected
+        .map(p => {
+          const base = `${productLabel(p)} × ${data.quantities[p.id]}`;
+          if (!p.beans) return base;
+          return `${base} (${data.grinds[p.id]?.option === 'Так, змолоти' ? 'змолоти' : 'в зернах'})`;
+        })
+        .join('\n'),
       orderTotal(data.quantities, data.postcard),
       grinding,
       data.postcard,
