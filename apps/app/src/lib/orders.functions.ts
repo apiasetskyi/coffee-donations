@@ -3,7 +3,7 @@ import { integrations } from 'zitejs/integrations';
 import { GRIND_OPTIONS, PRODUCTS, orderTotal, orderSchema, productLabel } from './products';
 
 const SPREADSHEET_ID = '1QIaFUbPcPyO5G3zPSRRw62eeLtmHBRh2I9e9R3PmnW4';
-const RANGE = "'Замовлення через форму'!A:T";
+const RANGE = "'Замовлення через форму'!A:Z";
 
 export const submitOrder = publicFn({
   method: 'POST',
@@ -27,7 +27,12 @@ export const submitOrder = publicFn({
     const date = new Intl.DateTimeFormat('uk-UA', { timeZone: 'Europe/Kyiv', dateStyle: 'short', timeStyle: 'short' }).format(new Date());
     const row = [
       date,
-      ...PRODUCTS.map(p => data.quantities[p.id] ?? 0),
+      ...PRODUCTS.flatMap(p => {
+        const q = data.quantities[p.id] ?? 0;
+        if (!p.beans) return [q];
+        const grind = q > 0 ? (data.grinds[p.id]?.option === 'Так, змолоти' ? 'Змолоти' : 'В зернах') : '';
+        return [q, grind];
+      }),
       selected
         .map(p => {
           const base = `${productLabel(p)} × ${data.quantities[p.id]}`;
