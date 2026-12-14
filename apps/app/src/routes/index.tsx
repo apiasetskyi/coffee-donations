@@ -82,7 +82,7 @@ function OrderForm() {
   if (done) return <ThankYou onAgain={() => setDone(false)} />;
 
   return (
-    <div className="min-h-screen bg-background pb-32">
+    <div className="min-h-screen bg-background pb-48">
       <Header />
       <main className="mx-auto max-w-xl px-4">
         {restored && (
@@ -113,7 +113,7 @@ function OrderForm() {
         </div>
       </main>
       <footer className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
+        <div className="mx-auto flex max-w-xl items-center gap-3 px-4 pb-14 pt-3">
           {step > 0 && (
             <Button variant="ghost" size="icon" aria-label="Назад" onClick={() => { setErrors({}); setStep(step - 1); }}><ArrowLeft className="h-5 w-5" /></Button>
           )}
