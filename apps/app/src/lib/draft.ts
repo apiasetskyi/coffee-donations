@@ -27,7 +27,7 @@ export const emptyState = (): FormState => ({
   quantities: {},
   grinds: {},
   grindWanted: {},
-  postcard: '',
+  postcard: 'Ні',
   postcardText: '',
   orderComment: '',
   proofUrl: '',
@@ -51,7 +51,7 @@ export function useDraft() {
       const raw = localStorage.getItem(KEY);
       if (raw) {
         const saved = JSON.parse(raw) as { state: FormState; step: number };
-        setState({ ...emptyState(), ...saved.state });
+        setState({ ...emptyState(), ...saved.state, postcard: saved.state.postcard || 'Ні' });
         setStep(saved.step ?? 0);
         if (saved.step > 0 || Object.values(saved.state.quantities ?? {}).some(Boolean)) setRestored(true);
       }
