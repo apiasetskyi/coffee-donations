@@ -26,7 +26,6 @@ function validate(step: number, s: FormState): Record<string, string> {
   if (step === 0 && !PRODUCTS.some(p => (s.quantities[p.id] ?? 0) > 0)) e.products = 'Оберіть хоча б один продукт.';
   if (step === 1) {
     if (!s.postcard) e.postcard = 'Оберіть варіант.';
-    if (s.postcard === 'Так, з персональним підписом' && !s.postcardText.trim()) e.postcardText = 'Введіть текст для листівки.';
   }
   if (step === 2 && !s.proofUrl) e.proof = 'Завантажте підтвердження донату.';
   if (step === 3) {

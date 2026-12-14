@@ -15,8 +15,8 @@ export function SettingsStep({ state, update, errors }: Props) {
       <StepHeading title={`Додати листівку? ${POSTCARD_PRICE} грн`} />
       <ChoiceGroup name="postcard" legend="" options={POSTCARD_OPTIONS} value={state.postcard} onChange={v => update({ postcard: v })} error={errors.postcard} />
       {state.postcard === 'Так, з персональним підписом' && (
-        <Field id="postcardText" label="Текст для листівки" error={errors.postcardText}>
-          <Textarea id="postcardText" rows={3} value={state.postcardText} onChange={e => update({ postcardText: e.target.value })} placeholder="Наприклад: Дякуємо за вашу службу!" />
+        <Field id="postcardText" label="Текст для листівки" optional>
+          <Textarea id="postcardText" rows={3} value={state.postcardText} onChange={e => update({ postcardText: e.target.value })} />
         </Field>
       )}
     </div>
