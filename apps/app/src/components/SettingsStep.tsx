@@ -19,9 +19,6 @@ export function SettingsStep({ state, update, errors }: Props) {
           <Textarea id="postcardText" rows={3} value={state.postcardText} onChange={e => update({ postcardText: e.target.value })} placeholder="Наприклад: Дякуємо за вашу службу!" />
         </Field>
       )}
-      <Field id="orderComment" label="Коментар до замовлення" optional>
-        <Textarea id="orderComment" rows={3} value={state.orderComment} onChange={e => update({ orderComment: e.target.value })} />
-      </Field>
     </div>
   );
 }
