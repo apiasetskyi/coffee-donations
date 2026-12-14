@@ -100,6 +100,7 @@ function OrderForm() {
             <span>{STEPS[step]}</span>
           </div>
           <Progress value={((step + 1) / STEPS.length) * 100} className="h-1.5" />
+          <p className="pt-1 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка замовлень протягом 5 днів</p>
         </div>
         <div className="rounded-2xl border border-border bg-card/80 p-5 backdrop-blur sm:p-8">
           {step === 0 && <ProductsStep state={state} update={update} error={errors.products} />}
@@ -110,7 +111,6 @@ function OrderForm() {
           <input type="text" name="website" tabIndex={-1} aria-hidden autoComplete="off" className="absolute -left-[9999px] h-0 w-0" value={state.website} onChange={e => update({ website: e.target.value })} />
           {submit.isError && <p role="alert" className="mt-4 text-sm text-destructive">Не вдалося надіслати замовлення. Перевірте з'єднання та спробуйте ще раз.</p>}
         </div>
-        <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка замовлень протягом 5 днів</p>
       </main>
       <footer className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
