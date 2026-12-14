@@ -1,0 +1,8 @@
+name = "coffee-donations-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://YOUR-SITE.pages.dev"
+SPREADSHEET_ID = "1QIaFUbPcPyO5G3zPSRRw62eeLtmHBRh2I9e9R3PmnW4"
+DRIVE_FOLDER_ID = "155dZNGZ8m2aCbWR-uoZWA9QjI9eej6lR9JswIRrNtNSJ_Bk5zZVywZRFjzErY52H0l_Arns2"
