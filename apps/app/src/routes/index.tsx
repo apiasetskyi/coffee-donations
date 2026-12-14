@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
 import { useMutation } from '@tanstack/react-query';
-import { ArrowLeft, ArrowRight, HeartHandshake, Loader2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, HeartHandshake, Truck, Loader2 } from 'lucide-react';
 import { Button } from '@project/components/ui/button';
 import { Progress } from '@project/components/ui/progress';
 import { effectiveGrind, useDraft, type FormState } from '../lib/draft';
@@ -110,6 +110,7 @@ function OrderForm() {
           <input type="text" name="website" tabIndex={-1} aria-hidden autoComplete="off" className="absolute -left-[9999px] h-0 w-0" value={state.website} onChange={e => update({ website: e.target.value })} />
           {submit.isError && <p role="alert" className="mt-4 text-sm text-destructive">Не вдалося надіслати замовлення. Перевірте з'єднання та спробуйте ще раз.</p>}
         </div>
+        <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка замовлень протягом 5 днів</p>
       </main>
       <footer className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex max-w-xl items-center gap-3 px-4 py-3">
@@ -153,6 +154,7 @@ function ThankYou({ onAgain }: { onAgain: () => void }) {
           Ваше замовлення отримано.<br />Після перевірки донату ми підготуємо каву до відправлення.
         </p>
         <p className="font-semibold">Дякуємо, що підтримуєте наших захисників!</p>
+        <p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка замовлень протягом 5 днів</p>
         <Button variant="outline" onClick={onAgain}>Зробити ще одне замовлення</Button>
       </div>
     </div>
