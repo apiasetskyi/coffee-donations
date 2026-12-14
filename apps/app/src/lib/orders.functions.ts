@@ -41,6 +41,7 @@ export const submitOrder = publicFn({
         })
         .join('\n'),
       orderTotal(data.quantities, data.postcard),
+      data.proofUrl,
       grinding,
       data.postcard,
       data.postcard === 'Так, з персональним підписом' ? data.postcardText ?? '' : '',
@@ -49,7 +50,6 @@ export const submitOrder = publicFn({
       data.city,
       data.deliveryMethod,
       data.branchNumber,
-      data.proofUrl,
     ];
 
     const { accessToken } = await integrations.get('googlesheets');
