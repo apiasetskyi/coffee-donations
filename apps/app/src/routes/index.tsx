@@ -136,7 +136,7 @@ function Header() {
       <img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/tWrTuXvPJUFAZTGgbqrYy7/pasted-image-1797174918887-pyjdoyig.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_65%] opacity-60" />
       <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background" />
       <div className="relative mx-auto max-w-xl px-4 pb-10 pt-8">
-        <p className="flex items-center gap-2 text-sm font-bold tracking-[0.2em]"><span className="font-display text-lg">|||</span> ПРАКТИКА</p>
+        <img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/2P52sY7rSJvGvfEPL1XLVa/pasted-image-1797241717195-ro634j03.png" alt="ПРАКТИКА" className="h-8 w-auto mix-blend-screen" />
         <h1 className="font-display mt-16 text-center text-3xl font-medium uppercase tracking-[0.25em] sm:text-4xl">Донат = Кава</h1>
         <p className="mt-3 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">Спешелті кава за підтримку підрозділу</p>
       </div>
