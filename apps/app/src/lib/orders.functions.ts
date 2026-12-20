@@ -63,7 +63,7 @@ export const submitOrder = publicFn({
     );
     if (!res.ok) {
       console.error('Sheets append failed', res.status, await res.text());
-      throw new Error('Не вдалося зберегти замовлення. Спробуйте ще раз.');
+      throw new Error('Не вдалося зберегти форму. Спробуйте ще раз.');
     }
     return { ok: true };
   });

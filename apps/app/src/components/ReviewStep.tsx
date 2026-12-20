@@ -26,7 +26,7 @@ export function ReviewStep({ state, total, goTo }: Props) {
   const beans = selected.filter(p => p.beans);
   return (
     <div className="space-y-4">
-      <StepHeading title="Перевірка замовлення">Перевірте дані перед підтвердженням.</StepHeading>
+      <StepHeading title="Перевірка подарунку">Перевірте дані перед підтвердженням.</StepHeading>
       <Section title="Кава" step={0} goTo={goTo}>
         {selected.map(p => <Row key={p.id} k={productLabel(p)} v={`× ${state.quantities[p.id]}`} />)}
       </Section>
