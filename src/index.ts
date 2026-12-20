@@ -94,7 +94,7 @@ export default {
       return json({ ok: true }, 200, cors);
     } catch (err) {
       console.error('Order processing failed', err instanceof Error ? err.message : 'unknown');
-      return json({ error: 'Не вдалося зберегти замовлення. Спробуйте ще раз.' }, 500, cors);
+      return json({ error: 'Не вдалося зберегти дані. Спробуйте ще раз.' }, 500, cors);
     }
   }
 };
