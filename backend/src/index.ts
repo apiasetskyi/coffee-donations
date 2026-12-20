@@ -1,4 +1,10 @@
-import { PRODUCTS, GRIND_OPTIONS, orderSchema, orderTotal, productLabel } from '../../apps/app/src/lib/products';
+import {
+  PRODUCTS,
+  GRIND_OPTIONS,
+  orderSchema,
+  orderTotal,
+  productLabel
+} from '../../apps/app/src/lib/products';
 
 interface Env {
   GOOGLE_CLIENT_ID: string;
