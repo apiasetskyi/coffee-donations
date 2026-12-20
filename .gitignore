@@ -4,3 +4,9 @@ dist
 .tsbuildinfo
 __zite__*
 .npmrc
+
+# macOS
+.DS_Store
+
+# Local backups
+package.backend-backup.json

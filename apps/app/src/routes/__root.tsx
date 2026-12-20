@@ -51,3 +51,25 @@ function NavigationProgress() {
         () => setPhase('running'),
         150
       );
+      return () => clearTimeout(show);
+    }
+
+    setPhase(current =>
+      current === 'running' ? 'done' : 'idle'
+    );
+
+    const hide = setTimeout(
+      () => setPhase('idle'),
+      500
+    );
+
+    return () => clearTimeout(hide);
+  }, [navigating]);
+
+  return (
+    <div
+      aria-hidden
+      className={`pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left bg-primary motion-reduce:[transition:none] ${PHASE_CLASSES[phase]}`}
+    />
+  );
+}

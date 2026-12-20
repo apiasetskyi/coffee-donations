@@ -13,6 +13,7 @@ import { DonationStep } from '../components/DonationStep';
 import { DeliveryStep } from '../components/DeliveryStep';
 import { ReviewStep } from '../components/ReviewStep';
 import { TurnstileBox } from '../components/TurnstileBox';
+import { HowItWorks } from '../components/HowItWorks';
 export const Route = createFileRoute('/')({ ssr: false, head: () => ({ meta: [{ title: '「 ПРАКТИКА 」 Кава за донат' }, { name: 'description', content: 'Отримайте спешелті каву за донат на підтримку підрозділу.' }] }), component: OrderForm });
 const STEPS = ['Кава', 'Листівка', 'Донат', 'Доставка', 'Перевірка'];
 function validate(step: number, s: FormState, proof: File | null): Record<string,string> {
@@ -60,7 +61,7 @@ function OrderForm() {
     <Header />
     <main className="mx-auto max-w-xl px-4">
       {restored && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-secondary px-4 py-3 text-sm"><span>Ми відновили ваші попередні відповіді. Файл підтвердження потрібно обрати знову.</span><div className="flex gap-3"><button className="font-semibold text-primary" onClick={() => setRestored(false)}>Продовжити</button><button className="text-muted-foreground" onClick={() => { reset(); setProofFile(null); }}>Почати знову</button></div></div>}
-      <div className="mb-6 space-y-2"><div className="flex justify-between text-xs font-medium text-muted-foreground"><span>Крок {step + 1} з {STEPS.length}</span><span>{STEPS[step]}</span></div><Progress value={((step + 1) / STEPS.length) * 100} className="h-1.5" /><p className="pt-1 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка замовлень протягом 5 днів</p></div>
+      {step === 0 && <HowItWorks />}<div className="mb-6 space-y-2"><div className="flex justify-between text-xs font-medium text-muted-foreground"><span>Крок {step + 1} з {STEPS.length}</span><span>{STEPS[step]}</span></div><Progress value={((step + 1) / STEPS.length) * 100} className="h-1.5" /><p className="pt-1 flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка замовлень протягом 5 днів</p></div>
       <div className="rounded-2xl border border-border bg-card/80 p-5 backdrop-blur sm:p-8">
         {step === 0 && <ProductsStep state={state} update={update} error={errors.products} />}
         {step === 1 && <SettingsStep state={state} update={update} errors={errors} />}

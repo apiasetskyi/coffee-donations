@@ -8,5 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json"
+  },
+  "devDependencies": {
+    "@tanstack/router-plugin": "^1.170.1"
   }
 }
