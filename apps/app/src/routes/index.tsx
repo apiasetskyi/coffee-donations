@@ -69,10 +69,24 @@ function OrderForm() {
         {step === 3 && <DeliveryStep state={state} update={update} errors={errors} />}
         {step === 4 && <><ReviewStep state={state} total={total} goTo={s => { setErrors({}); setStep(s); }} /><div className="mt-5 space-y-2"><p className="text-sm font-semibold">Перевірка безпеки</p><TurnstileBox onToken={onToken} />{!turnstileToken && <p className="text-xs text-muted-foreground">Пройдіть перевірку перед підтвердженням.</p>}</div></>}
         <input type="text" name="website" tabIndex={-1} aria-hidden autoComplete="off" className="absolute -left-[9999px] h-0 w-0" value={state.website} onChange={e => update({ website: e.target.value })} />
-        {submit.isError && <p role="alert" className="mt-4 text-sm text-destructive">{submit.error instanceof Error ? submit.error.message : 'Не вдалося надіслати замовлення.'}</p>}
+        {submit.isError && <p role="alert" className="mt-4 text-sm text-destructive">{submit.error instanceof Error ? submit.error.message : 'Не вдалося надіслати інформацію.'}</p>}
       </div>
     </main>
-    <footer className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 backdrop-blur"><div className="mx-auto flex max-w-xl items-center gap-3 px-4 pb-14 pt-3">{step > 0 && <Button variant="ghost" size="icon" aria-label="Назад" onClick={() => { setErrors({}); setStep(step - 1); }}><ArrowLeft className="h-5 w-5" /></Button>}<div className="min-w-0 flex-1"><p className="text-xs text-muted-foreground">Мінімальний донат</p><p className="font-display text-lg font-bold tabular-nums">{formatUAH(total)}</p></div><Button size="lg" onClick={next} disabled={submit.isPending || (step === 4 && !turnstileToken)} className="shrink-0">{submit.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : step === 4 ? 'Підтвердити замовлення' : <>Далі <ArrowRight className="ml-1 h-4 w-4" /></>}</Button></div></footer>
+    <footer className="fixed inset-x-0 bottom-0 border-t border-border bg-background/95 backdrop-blur">
+      <div className="mx-auto flex max-w-xl items-center gap-3 px-4 pb-14 pt-3">
+        {step > 0 && <Button variant="ghost" size="icon" aria-label="Назад" onClick={() => { setErrors({}); setStep(step - 1); }}><ArrowLeft className="h-5 w-5" /></Button>}
+      <div className="min-w-0 flex-1">
+        <p className="text-xs text-muted-foreground">Мінімальний донат</p>
+        <p className="font-display text-lg font-bold tabular-nums">{formatUAH(total)}</p>
+        <a href="/privacy.html" className="text-xs text-muted-foreground underline hover:text-foreground">
+          Політика конфіденційності
+        </a>
+      </div>
+      <Button size="lg" onClick={next} disabled={submit.isPending || (step === 4 && !turnstileToken)} className="shrink-0">
+        {submit.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : step === 4 ? 'Підnвердити' : <>Далі <ArrowRight className="ml-1 h-4 w-4" /></>}
+      </Button>
+      </div>
+    </footer>
   </div>;
 }
 function Header() { return <header className="relative mb-6 overflow-hidden"><img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/tWrTuXvPJUFAZTGgbqrYy7/pasted-image-1797174918887-pyjdoyig.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_65%] opacity-60" /><div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background" /><div className="relative mx-auto max-w-xl px-4 pb-10 pt-8"><img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/2P52sY7rSJvGvfEPL1XLVa/pasted-image-1797241717195-ro634j03.png" alt="ПРАКТИКА" className="h-8 w-auto mix-blend-screen" /><h1 className="font-display mt-16 text-center text-3xl font-medium uppercase tracking-[0.25em] sm:text-4xl">Донат = Кава</h1><p className="mt-3 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">Спешелті кава за підтримку підрозділу</p></div></header>; }
