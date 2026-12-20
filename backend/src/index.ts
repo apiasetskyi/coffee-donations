@@ -35,7 +35,17 @@ async function token(env: Env) {
 }
 async function googleJson(url: string, bearer: string, init: RequestInit) {
   const r = await fetch(url, { ...init, headers: { Authorization: `Bearer ${bearer}`, ...(init.headers || {}) } });
-  if (!r.ok) throw new Error(`Google API failed (${r.status})`);
+  if (!r.ok) {
+    const errorBody = await r.text();
+
+    console.error('Google API error', {
+      status: r.status,
+      endpoint: new URL(url).pathname,
+      details: errorBody.slice(0, 1500),
+    });
+
+    throw new Error(`Google API failed (${r.status})`);
+  }
   return r.json();
 }
 async function verifyTurnstile(secret: string, response: string, ip: string | null) {
@@ -91,7 +101,71 @@ export default {
       // Keep the original order columns. submissionId is appended for manual duplicate detection.
       row.push(data.submissionId);
       try {
-        await googleJson(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(env.SPREADSHEET_ID)}/values/${encodeURIComponent("'Замовлення через форму'!A:AZ")}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, bearer, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values: [row] }) });
+        const appendResult = await googleJson(`https://sheets.googleapis.com/v4/spreadsheets/${encodeURIComponent(env.SPREADSHEET_ID)}/values/${encodeURIComponent("'Замовлення через форму'!A:AZ")}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, bearer, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values: [row] }) });
+        try {
+          const updatedRange = appendResult.updates.updatedRange;
+
+          const match = updatedRange.match(/![A-Z]+(\d+):/);
+
+          if (!match) {
+            throw new Error('Cannot determine appended row');
+          }
+
+          const rowIndex = Number(match[1]) - 1;
+
+          const spreadsheet = await googleJson(
+            `https://sheets.googleapis.com/v4/spreadsheets/${env.SPREADSHEET_ID}?fields=sheets(properties(sheetId,title))`,
+            bearer,
+            { method: 'GET' }
+          );
+
+          const sheet = spreadsheet.sheets.find(
+            (s: any) =>
+              s.properties.title === 'Замовлення через форму'
+          );
+
+          if (!sheet) {
+            throw new Error('Worksheet not found');
+          }
+
+          await googleJson(
+            `https://sheets.googleapis.com/v4/spreadsheets/${env.SPREADSHEET_ID}:batchUpdate`,
+            bearer,
+            {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                requests: [
+                  {
+                    repeatCell: {
+                      range: {
+                        sheetId: sheet.properties.sheetId,
+                        startRowIndex: rowIndex,
+                        endRowIndex: rowIndex + 1,
+                        startColumnIndex: 0,
+                        endColumnIndex: 26,
+                      },
+                      cell: {
+                        userEnteredFormat: {
+                          backgroundColor: {
+                            red: 1,
+                            green: 1,
+                            blue: 1,
+                          },
+                        },
+                      },
+                      fields: 'userEnteredFormat.backgroundColor',
+                    },
+                  },
+                ],
+              }),
+            }
+          );
+          } catch (error) {
+            console.error('Failed to set row background', error);
+      }
       } catch (err) {
         // Roll back the newly uploaded file if the sheet write fails.
         await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}`, { method: 'DELETE', headers: { Authorization: `Bearer ${bearer}` } }).catch(() => {});
