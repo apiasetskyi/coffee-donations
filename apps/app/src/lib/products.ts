@@ -27,7 +27,7 @@ export const normalizePhone = (v: string) => {
   return d;
 };
 
-export const quantitiesSchema = z.record(z.string(), z.number().int().min(0).max(10));
+export const quantitiesSchema = z.record(z.string(), z.number().int().min(0).max(100));
 
 export const minDonation = (q: Record<string, number>) =>
   PRODUCTS.reduce((sum, p) => sum + (q[p.id] ?? 0) * p.price, 0);
