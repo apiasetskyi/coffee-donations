@@ -89,5 +89,52 @@ function OrderForm() {
     </footer>
   </div>;
 }
-function Header() { return <header className="relative mb-6 overflow-hidden"><img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/tWrTuXvPJUFAZTGgbqrYy7/pasted-image-1797174918887-pyjdoyig.jpeg" alt="" className="absolute inset-0 h-full w-full object-cover object-[center_65%] opacity-60" /><div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background" /><div className="relative mx-auto max-w-xl px-4 pb-10 pt-8"><img src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/2P52sY7rSJvGvfEPL1XLVa/pasted-image-1797241717195-ro634j03.png" alt="ПРАКТИКА" className="h-8 w-auto mix-blend-screen" /><h1 className="font-display mt-16 text-center text-3xl font-medium uppercase tracking-[0.25em] sm:text-4xl">Донат = Кава</h1><p className="mt-3 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">Спешелті кава за підтримку підрозділу</p></div></header>; }
+function Header() {
+  return (
+    <header className="relative mb-3 overflow-hidden">
+
+      {/* Background image */}
+      <img
+        src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/tWrTuXvPJUFAZTGgbqrYy7/pasted-image-1797174918887-pyjdoyig.jpeg"
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-[center_65%] opacity-60"
+      />
+
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/50 to-background" />
+
+      {/* Content container: same width as form */}
+      <div className="relative mx-auto flex ax-w-xl flex-col justify-center px-4 py-8">
+
+        {/* Logo and description */}
+        <div className="flex ax-w-xl flex-col justify-center">
+          <div className="flex max-w-full items-center justify-center gap-3">
+
+            <img
+              src="https://images.fillout.com/orgid-954521/flowpublicid-9pmqghzjjt/widgetid-default/2P52sY7rSJvGvfEPL1XLVa/pasted-image-1797241717195-ro634j03.png"
+              alt="ПРАКТИКА"
+              className="h-10 w-auto max-w-[40%] shrink-0 object-contain mix-blend-screen"
+            />
+
+            <p className="min-w-0 text-[13px] leading-snug text-white">
+              — досвідчена рота ударних БпЛА, яка працює на Запорізькому напрямку.
+            </p>
+
+        </div>
+      </div>
+
+        {/* Main heading */}
+        <h1 className="font-display mt-8 text-center text-3xl font-medium uppercase tracking-[0.25em] sm:text-4xl">
+          Донат = Кава
+        </h1>
+
+        {/* Subtitle */}
+        <p className="mt-3 text-center text-xs uppercase tracking-[0.3em] text-muted-foreground">
+          Спешелті кава за підтримку підрозділу
+        </p>
+
+      </div>
+    </header>
+  );
+}
 function ThankYou({ onAgain }: { onAgain: () => void }) { return <div className="grid min-h-screen place-items-center bg-background px-4"><div className="max-w-md space-y-4 text-center"><div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-primary text-primary-foreground"><HeartHandshake className="h-8 w-8" /></div><h1 className="font-display text-3xl font-bold">Дякуємо за підтримку!</h1><p className="leading-relaxed text-muted-foreground">Ми отримали ваші побажання.<br />Після перевірки донату ми відправимо каву.</p><p className="font-semibold">Дякуємо, що підтримуєте нас!</p><p className="flex items-center justify-center gap-2 text-center text-xs text-muted-foreground"><Truck className="h-4 w-4 shrink-0 text-accent" />Відправка посилок протягом 5 днів</p><Button variant="outline" onClick={onAgain}>Зробити ще один донат</Button></div></div>; }
